@@ -1,0 +1,3 @@
+interface:
+  display_name: "工作流演进"
+  short_description: "根据运行反馈对照测试、改进并保留可回滚的历史工作流版本"

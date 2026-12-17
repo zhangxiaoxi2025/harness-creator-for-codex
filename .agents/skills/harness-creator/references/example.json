@@ -1,0 +1,25 @@
+{
+  "name": "release-check",
+  "goal": "发布说明核对。仅当用户要求逐条比对发布说明和变更清单并独立复核时使用。",
+  "pattern": "producer-reviewer",
+  "inputs": ["changes.txt", "notes.txt"],
+  "skills": [],
+  "max_calls": 3,
+  "steps": [
+    {
+      "id": "draft", "needs": [], "mode": "local",
+      "task": "逐行对照变更清单和发布说明，指出漏项、多写项和冲突。不得发布。",
+      "accept": "逐项给出原文件行号和短引文。缺失项也要列出。"
+    },
+    {
+      "id": "review", "needs": ["draft"], "mode": "independent",
+      "task": "独立阅读两份原文，再核对草稿，合并重复发现，保留每项来源。不得发布。",
+      "accept": "报告所有核查结论和证据，明确不确定项。输入缺失时返回未完成。"
+    },
+    {
+      "id": "summary", "needs": ["review"], "mode": "local", "approval": true,
+      "task": "按已核实、被否定、不确定和未核实分组汇总。仅交付本地报告。",
+      "accept": "逐项追溯到复核意见，有遗漏应标明。"
+    }
+  ]
+}
